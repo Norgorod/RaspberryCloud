@@ -21,3 +21,15 @@ sudo nano /etc/samba/smb.conf
 
 #Restart samba
 sudo systemctl restart smbd
+
+#Taiscale to port forward
+#Install tailscale using the official command
+
+curl -fsSL https://tailscale.com/install.sh | sh
+
+#After install use this to get the sign in link
+
+sudo tailscale up
+
+#Sign in and after that you should get a Success message in the terminal
+#Now your raspberry is connected to tailscale and now you need to add every machine you want use 
