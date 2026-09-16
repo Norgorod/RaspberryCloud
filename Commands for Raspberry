@@ -1,0 +1,23 @@
+#Installing Samba
+sudo apt update
+sudo apt install samba samba-common-bin -y
+
+#Password for samba and just for default user name
+sudo smbpasswd -a pi
+
+#Open a configuration file to samba
+sudo nano /etc/samba/smb.conf
+
+#Scroll to the bottom of the file and give information for your cloud directory
+[RaspberryCloud]
+   path = /mnt/ssd
+   browseable = yes
+   read only = no
+   create mask = 0777
+   directory mask = 0777
+   valid users = pi
+
+#To save in nano editor press Ctrl + O ENTER then close with Ctrl + X
+
+#Restart samba
+sudo systemctl restart smbd
