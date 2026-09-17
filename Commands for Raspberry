@@ -1,35 +1,37 @@
-#Installing Samba
+# Installing Samba
+
 sudo apt update
 sudo apt install samba samba-common-bin -y
 
-#Password for samba and just for default user name
+# Set password for Samba user
 sudo smbpasswd -a pi
 
-#Open a configuration file to samba
+# Open Samba configuration file
 sudo nano /etc/samba/smb.conf
 
-#Scroll to the bottom of the file and give information for your cloud directory
+# Scroll to the bottom of the file and add your cloud directory details:
 [RaspberryCloud]
-   path = /mnt/ssd
-   browseable = yes
-   read only = no
-   create mask = 0777
-   directory mask = 0777
-   valid users = pi
+    path = /mnt/ssd
+    browseable = yes
+    read only = no
+    create mask = 0777
+    directory mask = 0777
+    valid users = pi
 
-#To save in nano editor press Ctrl + O ENTER then close with Ctrl + X
+# (To save in nano: press Ctrl + O, ENTER, then exit with Ctrl + X)
 
-#Restart samba
+# Restart Samba
 sudo systemctl restart smbd
 
-#Taiscale to port forward
-#Install tailscale using the official command
 
+# Tailscale Remote Access
+
+# Install Tailscale using the official command:
 curl -fsSL https://tailscale.com/install.sh | sh
 
-#After install use this to get the sign in link
-
+# Start the login process:
 sudo tailscale up
 
-#Sign in and after that you should get a Success message in the terminal
-#Now your raspberry is connected to tailscale and now you need to add every machine you want use 
+# Sign in via the link that appears on the screen. 
+# After a successful login, your Raspberry Pi is connected to Tailscale, 
+# and you can add any other devices you want to use.
